@@ -45,5 +45,12 @@ Kode ditinjau per kategori: **kebenaran fungsi, ketahanan data, pengalaman pengg
 bash scripts/create-issues-round2.sh      # membuat issue 14-25
 # commit perbaikan dengan pesan: "Fixes #14, Fixes #15, ... Fixes #25"
 bash scripts/close-issues-round2.sh       # bila belum tertutup otomatis
+
+npm install            # wajib lagi: ada paket baru (jspdf dan jspdf-autotable)
+npm run lint
+npm test
+npm run build
+npm run test:e2e
+npm run dev
 ```
 Nomor issue mengasumsikan 13 issue ronde 1 sudah dibuat lebih dulu; sesuaikan jika berbeda.
