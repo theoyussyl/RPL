@@ -156,27 +156,36 @@ Masalah ini relevan terutama bagi individu yang punya kesibukan tinggi namun tet
 ## 10. Model Data (Ringkas)
 
 ```
-Garden
-  Id, Name, Location, CreatedAt
+User (hanya jika login Supabase; dikelola Supabase Auth)
+  id (uuid), email
+  1 ── 1 PlantList
+
+PlantList  (tabel plant_lists di Supabase: user_id, data jsonb, updated_at)
+  data = array Plant
   1 ──< Plant
 
 Plant
-  Id, GardenId, Name, Species, PlantedDate, CreatedAt
-  1 ──< CareSchedule
-  1 ──< CareLog
+  id, name, emoji, kind, location, notes, photo (data URL JPEG),
+  quantity, plantedOn, harvestable, harvestDays, status (aktif|selesai)
+  Jadwal siram : waterEvery, waterUnit (hari|bulan|tahun), lastWater
+  Jadwal pupuk : fertEvery, fertUnit, lastFert,
+                 fertilizerType, fertilizerAmount, fertilizerUnit
+  1 ──< Task
+  1 ──< HistoryEntry
   1 ──< GrowthLog
+  1 ──< Harvest
 
-CareSchedule
-  Id, PlantId, Type (WATERING|FERTILIZING), FrequencyDays,
-  LastDoneAt, NextDueAt, CreatedAt
-  1 ──< CareLog
+Task  (perawatan lain: Pemangkasan, Penyemprotan hama, dll.)
+  id, name, every, unit, last
 
-CareLog
-  Id, PlantId, ScheduleId, Type, DoneAt, CreatedAt
+HistoryEntry  (riwayat siram/pupuk, maks. 100)
+  type (water|fert), date, fertilizer?, amount?, unit?
 
 GrowthLog
-  Id, PlantId, PhotoUrl, Note, Condition
-  (HEALTHY|WILTED|FLOWERING|FRUITING|DISEASED), LoggedAt, CreatedAt
+  id, date, height, leaves, note, photo?
+
+Harvest
+  id, date, amount, unit (kg|gram|buah|ikat), quality, note
 ```
 
 **Relasi utama:**
