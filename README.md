@@ -1,5 +1,5 @@
 # Product Requirements Document (PRD)
-## Plant Garden Tracker (Aplikasi Manajemen Tanaman/Kebun Rumahan)
+## PlantCare (Aplikasi Manajemen Tanaman/Kebun Rumahan)
 
 **Versi:** 1.0
 **Status:** Draft
@@ -69,13 +69,14 @@ Masalah ini relevan terutama bagi individu yang punya kesibukan tinggi namun tet
 
 | Layer | Teknologi |
 |---|---|
-| Frontend | React + TypeScript + Vite + Tailwind CSS |
+| Frontend | React 18 (JSX) + JavaScript (ES modules) + Vite 5 + Tailwind CSS 3 |
 | Backend | Node.js + TypeScript + Express |
-| Database | MySQL |
-| ORM | Prisma |
-| File Upload | Multer (foto disimpan lokal) |
-| Arsitektur Proyek | Monorepo (npm workspaces): `apps/web`, `apps/api`, `packages/shared` |
-| Containerization | Docker Compose (MySQL) |
+| Database | PostgreSQL |
+| PWA |	manifest.webmanifest dan Service Worker |
+| Library lain |	date-fns (tanggal), jsPDF dan jspdf-autotable (ekspor PDF) |
+| Penyimpanan foto | Dikompres di browser lewat canvas menjadi data URL JPEG, lalu disimpan bersama data tanaman |
+| Arsitektur Proyek | Satu aplikasi, berlapis: components → hooks → services → utils |
+| Deployment | Vercel |
 
 ---
 
